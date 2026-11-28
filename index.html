@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: futuristic, calm, precise: a holographic model of the portfolio
-   IDEA: a floating hologram island; LIV is the light at the centre, six constructs around it, each shaped by its business model
+   IDEA: a floating island of light; LIV is the light at the centre, six constructs around it, each shaped by its business model
    NAVIGATION: rotate, tilt, zoom the island · hover a construct → overview card · click → holographic screen with slides · Connections switch → live threads
-   COLOUR and TYPE: deep night; cyan hologram light with one accent per vertical; Sora for names, Inter for text, JetBrains Mono for system labels */
+   COLOUR and TYPE: deep night; soft cyan light with one accent per vertical; Sora for names, Inter for text, JetBrains Mono for system labels */
 :root{color-scheme:dark;--ink:#eefcff;--mut:rgba(220,244,250,.68);--cy:#38e1ff;--bg:#020a0d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -20,7 +20,7 @@ button{font:inherit;color:inherit}
 #gl.drag{cursor:grabbing}#gl.pt{cursor:pointer}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em}
 
-/* hologram glass */
+/* glass */
 .holo{position:relative;--c:var(--cy);background:linear-gradient(160deg,rgba(10,38,46,.5),rgba(4,16,22,.34));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 0 1px rgba(56,225,255,.06) inset,0 0 40px color-mix(in srgb,var(--c) 14%,transparent),0 20px 60px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .holo::before,.holo::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--c);pointer-events:none;opacity:.9}
 .holo::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:inherit}
@@ -84,8 +84,8 @@ body.small-labels .lab b small{display:none}
 #card .x{display:none}
 
 /* modal: holographic screen */
-#veil{position:fixed;inset:0;z-index:8;background:radial-gradient(80% 80% at 50% 50%,rgba(2,10,13,.25),rgba(2,10,13,.65));opacity:0;visibility:hidden}
-#modal{position:fixed;z-index:9;left:50%;top:50%;width:min(1180px,94vw);height:min(720px,86vh);transform:translate(-50%,-50%);border-radius:20px;display:grid;grid-template-rows:auto auto 1fr auto;opacity:0;visibility:hidden;overflow:hidden}
+#veil{position:fixed;inset:0;z-index:10;background:radial-gradient(80% 80% at 50% 50%,rgba(2,10,13,.25),rgba(2,10,13,.65));opacity:0;visibility:hidden}
+#modal{position:fixed;z-index:11;left:50%;top:50%;width:min(1180px,94vw);height:min(720px,86vh);transform:translate(-50%,-50%);border-radius:20px;display:grid;grid-template-rows:auto auto 1fr auto;opacity:0;visibility:hidden;overflow:hidden}
 #modal .scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 22%,transparent) 50%,transparent);height:30%;top:-30%;animation:sweep 6s linear infinite;opacity:.35}
 @keyframes sweep{to{top:130%}}
 .mh{display:flex;align-items:flex-start;gap:16px;padding:20px 22px 0 26px}
@@ -201,14 +201,15 @@ body.intro #dock,body.intro #ctl,body.modal #dock,body.conn #dock{opacity:0;visi
   #toast{bottom:62px;white-space:normal;width:max-content;max-width:calc(100vw - 30px);text-align:center;border-radius:14px}
   .lab b{font-size:11.5px;padding:4px 9px 4px 8px}
 }
-@media (max-width:820px){body.modal #top{opacity:0;pointer-events:none}}
+body.modal #top,body.modal #top *{pointer-events:none}
+@media (max-width:820px){body.modal #top{opacity:0}}
 @media (prefers-reduced-motion:reduce){#modal .scan,.mimg .bar{animation:none;display:none}}
 </style>
 </head>
 <body class="intro">
-<canvas id="gl" aria-label="Interactive 3D hologram of the LIV portfolio: a floating island with LIV at the centre and six constructs around it"></canvas>
+<canvas id="gl" aria-label="Interactive 3D model of the LIV portfolio: a floating island with LIV at the centre and six constructs around it"></canvas>
 <div id="labels"></div>
-<div id="loader"><div><b>LIV</b><span>Initialising hologram</span><i id="lbar"></i></div></div>
+<div id="loader"><div><b>LIV</b><span>Loading the world</span><i id="lbar"></i></div></div>
 <div id="nogl"><div><h2>LIV · One World</h2><p>This experience needs WebGL. Please open it in an up-to-date browser.</p></div></div>
 
 <header id="top">
@@ -237,8 +238,8 @@ body.intro #dock,body.intro #ctl,body.modal #dock,body.conn #dock{opacity:0;visi
     <p class="sys">A proposal by VentureWeavers</p>
     <h1>LIV</h1>
     <p class="t2">One world of food &amp; hospitality</p>
-    <p>A holographic model of the portfolio. LIV at the heart, six verticals around it. Rotate it, explore each construct, then switch on the connections.</p>
-    <button id="enter">Enter the hologram <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p>A living model of the portfolio. LIV at the heart, six verticals around it. Rotate it, explore each construct, then switch on the connections.</p>
+    <button id="enter">Enter the world <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <p class="fine">MRKT, REEL and SEED are working names. Draft for discussion.</p>
   </div>
 </div>
@@ -326,10 +327,10 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){$('#nogl').style.display='grid';$('#loader').classList.add('done');throw e}
 const DPR=Math.min(devicePixelRatio||1,MOB?1.75:2);
 renderer.setPixelRatio(DPR);renderer.setSize(innerWidth,innerHeight);
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x020a0d);scene.fog=new THREE.FogExp2(0x020a0d,.0085);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x020a0d);scene.fog=null;
 const camera=new THREE.PerspectiveCamera(MOB?54:40,innerWidth/innerHeight,.1,600);
-const HOME=MOB?{p:new THREE.Vector3(0,44,62),t:new THREE.Vector3(0,1,0)}:{p:new THREE.Vector3(0,25,40),t:new THREE.Vector3(0,1.5,0)};
+const HOME=MOB?{p:new THREE.Vector3(0,38,52),t:new THREE.Vector3(0,1,0)}:{p:new THREE.Vector3(0,25,40),t:new THREE.Vector3(0,1.5,0)};
 camera.position.set(0,90,140);
 const controls=new OrbitControls(camera,canvas);
 controls.enableDamping=true;controls.dampingFactor=.06;controls.enablePan=false;
@@ -339,22 +340,24 @@ controls.target.copy(HOME.t);controls.enabled=false;
 
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
-const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.55,.35,.42);
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.32,.3,.62);
 composer.addPass(bloom);composer.addPass(new OutputPass());
 
 /* ===================== materials ===================== */
 const T={value:0};
 const VS=`varying vec3 vN;varying vec3 vV;varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`;
 const FS=`uniform vec3 uC;uniform float uT,uOp,uH,uR,uD,uB,uF,uS;varying vec3 vN;varying vec3 vV;varying vec3 vW;
-void main(){if(vW.y>uR)discard;float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),uF);
-float sc=smoothstep(.6,1.,sin(vW.y*16.-uT*2.4)*.5+.5);float ed=smoothstep(uR-.5,uR,vW.y);
-float a=(uB+f*.5+sc*uS)*uOp*(1.+uH*.7)+ed*.6;vec3 c=uC*(.45+f*.95+uH*.5)+vec3(.8,1.,1.)*ed;
-gl_FragColor=vec4(c,a*uD);}`;
+void main(){if(vW.y>uR)discard;vec3 n=normalize(vN);float f=pow(1.-abs(dot(n,normalize(vV))),uF);
+float sc=smoothstep(.75,1.,sin(vW.y*14.-uT*1.6)*.5+.5);float ed=smoothstep(uR-.5,uR,vW.y);
+float lit=.35+.65*max(dot(n,normalize(vec3(.4,1.,.3))),0.);
+vec3 c=mix(vec3(.02,.06,.08),uC,.35+f*.45)*lit*(1.+uH*.35)+uC*f*.25+vec3(.7,.95,1.)*ed*.6;
+float a=(uB*3.+.10+f*.42+sc*uS*.4)*uOp*(1.+uH*.35)+ed*.4;
+gl_FragColor=vec4(c,min(a,.92)*uD);}`;
 const LVS=`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const LFS=`uniform vec3 uC;uniform float uT,uOp,uH,uR,uD;varying vec3 vW;void main(){if(vW.y>uR)discard;float fl=.85+.15*sin(uT*7.+vW.y*3.);float ed=smoothstep(uR-.5,uR,vW.y);gl_FragColor=vec4(uC*(1.+uH*.7)+ed,(uOp*fl*(1.+uH*.5)+ed)*uD);}`;
+const LFS=`uniform vec3 uC;uniform float uT,uOp,uH,uR,uD;varying vec3 vW;void main(){if(vW.y>uR)discard;float fl=.85+.15*sin(uT*7.+vW.y*3.);float ed=smoothstep(uR-.5,uR,vW.y);gl_FragColor=vec4(uC*(.75+uH*.35)+ed*.6,(uOp*.55*fl*(1.+uH*.6)+ed*.5)*uD);}`;
 function grp(){return{uH:{value:0},uR:{value:-5},uD:{value:1}}}
 const AB={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide};
-function surf(G,color,o={}){return new THREE.ShaderMaterial({...AB,uniforms:{uC:{value:new THREE.Color(color)},uT:T,uOp:{value:o.op??1},uB:{value:o.base??.05},uF:{value:o.fres??2.2},uS:{value:o.scan??.12},uH:G.uH,uR:G.uR,uD:G.uD},vertexShader:VS,fragmentShader:FS})}
+function surf(G,color,o={}){return new THREE.ShaderMaterial({...AB,blending:THREE.NormalBlending,uniforms:{uC:{value:new THREE.Color(color)},uT:T,uOp:{value:o.op??1},uB:{value:o.base??.05},uF:{value:o.fres??2.2},uS:{value:o.scan??.12},uH:G.uH,uR:G.uR,uD:G.uD},vertexShader:VS,fragmentShader:FS})}
 function lmat(G,color,op=.6){return new THREE.ShaderMaterial({...AB,uniforms:{uC:{value:new THREE.Color(color)},uT:T,uOp:{value:op},uH:G.uH,uR:G.uR,uD:G.uD},vertexShader:LVS,fragmentShader:LFS})}
 /* add a holo solid + its edges */
 function H(parent,G,geo,color,o={}){const g=new THREE.Group();if(o.surf!==false){const m=new THREE.Mesh(geo,surf(G,color,o));g.add(m)}
@@ -372,13 +375,14 @@ const GI=grp();// island group uniforms
 const world=new THREE.Group();scene.add(world);
 const R0=21;
 // floor
-const floorMat=new THREE.ShaderMaterial({...AB,uniforms:{uT:T,uR:GI.uR,uD:GI.uD},vertexShader:LVS,fragmentShader:`uniform float uT,uR,uD;varying vec3 vW;
+const floorMat=new THREE.ShaderMaterial({transparent:false,uniforms:{uT:T,uR:GI.uR,uD:GI.uD},vertexShader:LVS,fragmentShader:`uniform float uT,uR,uD;varying vec3 vW;
 float ln(float x,float w){float d=fwidth(x);return 1.-smoothstep(w-d,w+d,abs(fract(x-.5)-.5));}
 void main(){float r=length(vW.xz);float an=atan(vW.z,vW.x);float rv=clamp(uR*.6,0.,1.4)*22.;if(r>rv)discard;
-float rings=ln(r/1.75,.025);float rad=ln(an/6.28318*36.,.035)*smoothstep(5.,7.,r);float grid=max(ln(vW.x/.7,.03),ln(vW.z/.7,.03))*.22;
-float pulse=exp(-abs(r-mod(uT*5.,36.))*1.1);float edge=smoothstep(18.5,21.,r);float fade=1.-smoothstep(20.7,21.,r);
-float a=(rings*.2+rad*.09+grid*.6+pulse*.2+edge*.14+.018)*fade;vec3 c=vec3(.2,.82,1.)*(.8+pulse*.6);gl_FragColor=vec4(c,a*uD);}`});
-const floor=new THREE.Mesh(new THREE.CircleGeometry(R0,160),floorMat);floor.rotation.x=-Math.PI/2;world.add(floor);
+float rings=ln(r/1.75,.02);float rad=ln(an/6.28318*36.,.03)*smoothstep(5.,7.,r);float grid=max(ln(vW.x/.7,.025),ln(vW.z/.7,.025));
+float pulse=exp(-abs(r-mod(uT*4.,36.))*1.4);float edge=smoothstep(19.5,21.,r);float fade=1.-smoothstep(20.85,21.,r);
+float glow=rings*.16+rad*.06+grid*.07+pulse*.12+edge*.18;vec3 base=mix(vec3(.018,.05,.062),vec3(.03,.085,.1),1.-r/21.);
+vec3 c=base+vec3(.2,.7,.85)*glow;gl_FragColor=vec4(c,.96*fade*mix(.6,1.,uD));}`});
+const floor=new THREE.Mesh(new THREE.CircleGeometry(R0,160),floorMat);floor.renderOrder=-1;floor.rotation.x=-Math.PI/2;world.add(floor);
 H(world,GI,new THREE.CylinderGeometry(R0,R0+.4,.7,96,1,true),'#38e1ff',{p:[0,-.35,0],base:.04,op:.8,edges:false});
 H(world,GI,new THREE.TorusGeometry(R0+.15,.07,8,240),'#9ff3ff',{r:[Math.PI/2,0,0],base:.6,edges:false});
 H(world,GI,new THREE.TorusGeometry(R0+1.6,.025,6,240),'#38e1ff',{r:[Math.PI/2,0,0],base:.35,edges:false,p:[0,-.3,0]});
@@ -386,19 +390,28 @@ H(world,GI,new THREE.TorusGeometry(R0+1.6,.025,6,240),'#38e1ff',{r:[Math.PI/2,0,
 H(world,GI,new THREE.ConeGeometry(R0+.2,16,9,3,true),'#1fb8e0',{p:[0,-8.4,0],r:[Math.PI,0,0],base:.015,op:.55,lop:.18});
 H(world,GI,new THREE.ConeGeometry(9,10,7,2,true),'#38e1ff',{p:[0,-13,0],r:[Math.PI,.3,0],base:.02,op:.5,lop:.22});
 // ocean grid
-const ocean=new THREE.Mesh(new THREE.PlaneGeometry(600,600,1,1),new THREE.ShaderMaterial({...AB,uniforms:{uT:T,uD:GI.uD},vertexShader:LVS,fragmentShader:`uniform float uT,uD;varying vec3 vW;
-float ln(float x,float w){float d=fwidth(x);return 1.-smoothstep(w-d,w+d,abs(fract(x-.5)-.5));}
-void main(){vec2 p=vW.xz;float d=length(p);float g=max(ln(p.x/4.,.02),ln(p.y/4.,.02));float w=sin(d*.32-uT*1.1)*.5+.5;
-float fade=smoothstep(220.,40.,d)*smoothstep(22.,30.,d);vec3 c=vec3(.1,.55,.75);gl_FragColor=vec4(c*(g*.9+w*.25),(g*.28+w*.05+.015)*fade*uD);}`}));
+const NOISE=`float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}`;
+const ocean=new THREE.Mesh(new THREE.CircleGeometry(420,96),new THREE.ShaderMaterial({uniforms:{uT:T},vertexShader:LVS,fragmentShader:`uniform float uT;varying vec3 vW;${NOISE}
+void main(){vec2 p=vW.xz;float d=length(p);float n=nz(p*.12+vec2(uT*.04,uT*.02))*.55+nz(p*.45-vec2(uT*.09,-uT*.05))*.3+nz(p*1.6+uT*.15)*.15;
+float h=smoothstep(26.,330.,d);vec3 deep=vec3(.006,.022,.03),hor=vec3(.035,.1,.125);vec3 c=mix(deep,hor,pow(h,.8));
+c+=vec3(.1,.4,.5)*pow(n,4.)*.55*(1.-h);
+float ring=exp(-abs(d-23.)*.22)*.22+exp(-abs(d-24.6)*1.2)*.08;c+=vec3(.1,.5,.62)*ring*(.7+n*.6);
+float beam=exp(-d*.05)*.12;c+=vec3(.3,.7,.8)*beam*n;
+gl_FragColor=vec4(c,1.);}`}));
 ocean.rotation.x=-Math.PI/2;ocean.position.y=-6;scene.add(ocean);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(440,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uT:T},vertexShader:LVS,fragmentShader:`uniform float uT;varying vec3 vW;${NOISE}
+void main(){vec3 d=normalize(vW);float y=d.y;vec3 hor=vec3(.035,.1,.125),mid=vec3(.012,.036,.05),top=vec3(.004,.01,.018);
+vec3 c=mix(hor,mid,smoothstep(-.02,.16,y));c=mix(c,top,smoothstep(.16,.7,y));
+float neb=nz(d.xz*3.+vec2(uT*.005,0.))*nz(d.xz*7.-1.3);c+=vec3(.04,.12,.15)*pow(neb,2.)*smoothstep(.02,.5,y)*.8;
+c+=vec3(.06,.2,.24)*exp(-abs(y)*22.)*.5;gl_FragColor=vec4(c,1.);}`}));scene.add(sky);
 // stars + dust
-{const n=MOB?900:1600,a=[];for(let i=0;i<n;i++){const r=160+Math.random()*120,t=Math.random()*Math.PI*2,ph=Math.random()*Math.PI*.48;a.push(r*Math.cos(t)*Math.sin(ph),r*Math.cos(ph)*.9+10,r*Math.sin(t)*Math.sin(ph))}dots(scene,grp(),a,'#8fe9ff',.35,.7).material.uniforms.uR.value=1e3}
-const dust=(()=>{const n=MOB?220:420,a=[];for(let i=0;i<n;i++){const r=Math.sqrt(Math.random())*R0,t=Math.random()*Math.PI*2;a.push(r*Math.cos(t),Math.random()*14-6,r*Math.sin(t))}return dots(world,GI,a,'#9ff3ff',.09,.75)})();
+{const n=MOB?900:1600,a=[];for(let i=0;i<n;i++){const r=160+Math.random()*120,t=Math.random()*Math.PI*2,ph=Math.random()*Math.PI*.48;a.push(r*Math.cos(t)*Math.sin(ph),r*Math.cos(ph)*.9+10,r*Math.sin(t)*Math.sin(ph))}dots(scene,grp(),a,'#cfefff',.22,.5).material.uniforms.uR.value=1e3}
+const dust=(()=>{const n=MOB?220:420,a=[];for(let i=0;i<n;i++){const r=Math.sqrt(Math.random())*R0,t=Math.random()*Math.PI*2;a.push(r*Math.cos(t),Math.random()*14-6,r*Math.sin(t))}return dots(world,GI,a,'#9ff3ff',.07,.35)})();
 // paths from heart to constructs
 const RAD=13.2,ANG=k=>KEYS.indexOf(k)*Math.PI/3+Math.PI/6;
 const POS={liv:new THREE.Vector3(0,0,0)};KEYS.forEach(k=>{POS[k]=new THREE.Vector3(Math.sin(ANG(k))*RAD,0,Math.cos(ANG(k))*RAD)});
 const pathMat=new THREE.ShaderMaterial({...AB,uniforms:{uT:T,uR:GI.uR,uD:GI.uD},vertexShader:`varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`uniform float uT,uR,uD;varying vec2 vU;varying vec3 vW;void main(){if(uR<.3)discard;float e=smoothstep(.5,.1,abs(vU.y-.5));float d=smoothstep(.55,1.,fract(vU.x*7.+uT*.8));float side=smoothstep(.06,0.,abs(abs(vU.y-.5)-.42));gl_FragColor=vec4(vec3(.3,.9,1.),(e*.06+d*e*.35+side*.35)*uD);}`});
+ fragmentShader:`uniform float uT,uR,uD;varying vec2 vU;varying vec3 vW;void main(){if(uR<.3)discard;float e=smoothstep(.5,.1,abs(vU.y-.5));float d=smoothstep(.55,1.,fract(vU.x*7.+uT*.8));float side=smoothstep(.06,0.,abs(abs(vU.y-.5)-.42));gl_FragColor=vec4(vec3(.3,.85,1.),(e*.04+d*e*.2+side*.18)*uD);}`});
 KEYS.forEach(k=>{const len=RAD-9.2,m=new THREE.Mesh(new THREE.PlaneGeometry(len,.9),pathMat);m.rotation.x=-Math.PI/2;m.rotation.z=ANG(k)-Math.PI/2;const mid=(5+len/2);m.position.set(Math.sin(ANG(k))*mid,.02,Math.cos(ANG(k))*mid);world.add(m)});
 // palms (landscape)
 function palm(parent,G,x,z,h=2.6,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const pts=[];let px=0,py=0;const bend=(Math.random()-.5)*.5;for(let i=0;i<8;i++){const nx=bend*(i/7)**2*h,ny=i/7*h;if(i)pts.push(new THREE.Vector3(px,py,0),new THREE.Vector3(nx,ny,0));px=nx;py=ny}
@@ -424,7 +437,7 @@ construct('liv',(g,G,c)=>{
  const ico=H(core,G,new THREE.IcosahedronGeometry(1.15,1),c,{base:.08,lop:.9});
  const inner=H(core,G,new THREE.IcosahedronGeometry(.55,0),'#ffffff',{base:.35,lop:1});
  const rings=[2.1,2.6,3.1].map((r,i)=>H(core,G,new THREE.TorusGeometry(r,.035,6,128),i===1?'#38e1ff':c,{base:.7,edges:false}));
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.5,46,24,1,true),surf(G,'#9ff3ff',{base:.12,op:.6,scan:.3}));beam.position.y=23;g.add(beam);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.5,46,24,1,true),surf(G,'#9ff3ff',{base:.0,op:.35,scan:.2}));beam.position.y=23;g.add(beam);
  dots(g,G,Array.from({length:120},(_,i)=>{const a=i/120*Math.PI*2;return[Math.cos(a)*4.75,.25,Math.sin(a)*4.75]}).flat(),'#ffffff',.1,.9);
  return{h:8,hr:4.8,pad:5.2,top:8.2,anim:(t)=>{ico.rotation.y=t*.35;ico.rotation.x=t*.2;inner.rotation.y=-t*.8;rings[0].rotation.set(t*.5,t*.3,0);rings[1].rotation.set(Math.PI/2+Math.sin(t*.4)*.6,0,t*.4);rings[2].rotation.set(t*.25,0,Math.PI/2+t*.35);core.position.y=4.4+Math.sin(t*1.2)*.25}}});
 
@@ -511,7 +524,7 @@ LINKS.forEach(([a,b,th],i)=>{const A=POS[a].clone().setY(a==='liv'?5:C[a].top-1.
  const curve=new THREE.QuadraticBezierCurve3(A,M,B);const geo=new THREE.TubeGeometry(curve,90,.055,6,false);
  const u={uC:{value:new THREE.Color(L[a].c)},uT:T,uShow:CU.show,uA:{value:1},uOff:{value:Math.random()}};
  const mat=new THREE.ShaderMaterial({...AB,uniforms:u,vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform vec3 uC;uniform float uT,uShow,uA,uOff;varying vec2 vU;void main(){float grow=step(vU.x,uShow);float p=fract(vU.x*1.-uT*.35-uOff);float pulse=smoothstep(.0,.02,p)*smoothstep(.12,.02,p);float base=.22+.15*sin(vU.x*40.-uT*4.);gl_FragColor=vec4(mix(uC,vec3(1.),pulse*.7)*(1.+pulse*2.),(base+pulse*1.4)*grow*uA);}`});
+  fragmentShader:`uniform vec3 uC;uniform float uT,uShow,uA,uOff;varying vec2 vU;void main(){float grow=step(vU.x,uShow);float p=fract(vU.x*1.-uT*.35-uOff);float pulse=smoothstep(.0,.02,p)*smoothstep(.12,.02,p);float base=.16+.08*sin(vU.x*40.-uT*4.);gl_FragColor=vec4(mix(uC,vec3(1.),pulse*.6)*(1.+pulse*1.2),(base+pulse*.9)*grow*uA);}`});
  const m=new THREE.Mesh(geo,mat);m.visible=false;scene.add(m);linkObjs.push({a,b,th,m,u})});
 let connOn=false,th=-1;
 function linkAlpha(){linkObjs.forEach(o=>{const on=th<0||o.th===th;gsap.to(o.u.uA,{value:on?(th<0?.85:1.2):.08,duration:.45})})}
@@ -622,8 +635,8 @@ function setConn(on,quick){connOn=on;const btn=$('#bConn');btn.setAttribute('ari
 $('#bConn').onclick=()=>setConn(!connOn);
 
 /* ===================== state persistence ===================== */
-function store(){if(mode==='intro')return;const s={m:cur?cur.k:null,i:cur?cur.i:0,c:connOn,th,t:Date.now()};try{sessionStorage.setItem('liv3',JSON.stringify(s))}catch(e){}try{localStorage.setItem('liv3',JSON.stringify(s))}catch(e){}}
-function restore(){let s=null;try{s=JSON.parse(sessionStorage.getItem('liv3')||'null')}catch(e){}if(!s)try{const o=JSON.parse(localStorage.getItem('liv3')||'null');if(o&&Date.now()-o.t<6*3600e3)s=o}catch(e){}return s}
+function store(){if(mode==='intro')return;const s={m:cur?cur.k:null,i:cur?cur.i:0,c:connOn,th,t:Date.now()};try{window.name='liv3:'+JSON.stringify(s)}catch(e){}try{sessionStorage.setItem('liv3',JSON.stringify(s))}catch(e){}try{localStorage.setItem('liv3',JSON.stringify(s))}catch(e){}}
+function restore(){let s=null;try{if(window.name.startsWith('liv3:'))s=JSON.parse(window.name.slice(5))}catch(e){}if(!s)try{s=JSON.parse(sessionStorage.getItem('liv3')||'null')}catch(e){}if(!s)try{const o=JSON.parse(localStorage.getItem('liv3')||'null');if(o&&Date.now()-o.t<6*3600e3)s=o}catch(e){}return s}
 
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='modal')closeModal();else hoverOff()}else if(mode==='modal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();setPage(cur.i+(e.key==='ArrowRight'?1:-1))}});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.resolution.set(innerWidth/2,innerHeight/2)});
